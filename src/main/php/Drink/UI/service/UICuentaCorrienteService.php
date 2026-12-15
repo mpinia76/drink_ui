@@ -117,7 +117,7 @@ class UICuentaCorrienteService {
 		}
 	}
 	
-	public function getTotalesVenta( \DateTime $fecha=null ){
+	public function getTotalesVenta( ?\DateTime $fecha=null ){
 
 		try {
 			
@@ -132,7 +132,7 @@ class UICuentaCorrienteService {
 		}
 	}
 	
-	public function getTotalesPago( \DateTime $fecha=null ){
+	public function getTotalesPago( ?\DateTime $fecha=null ){
 
 		try {
 			

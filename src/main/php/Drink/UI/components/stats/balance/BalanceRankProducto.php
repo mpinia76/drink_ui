@@ -33,6 +33,9 @@ use Drink\UI\components\filter\model\UIVentaCriteria;
  */
 class BalanceRankProducto extends RastyComponent{
 
+	private $filter;
+
+
 	private $fecha;
 
 	public function getType(){

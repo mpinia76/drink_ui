@@ -33,6 +33,9 @@ use Rasty\utils\Logger;
  */
 class BalanceMes extends RastyComponent{
 
+	private $filter;
+
+
 	private $fecha;
 
 	public function getType(){

@@ -627,7 +627,7 @@ class UIVentaService  implements IEntityGridService{
 	}
 
 
-	public function getTotalesCuenta( Cuenta $cuenta=null, DateTime $fecha=null ){
+	public function getTotalesCuenta( ?Cuenta $cuenta=null, ?DateTime $fecha=null ){
 
 		try {
 
@@ -646,7 +646,7 @@ class UIVentaService  implements IEntityGridService{
 		}
 	}
 
-	public function getTotalesPagosCtaCte( Cuenta $cuenta=null, DateTime $fecha=null ){
+	public function getTotalesPagosCtaCte( ?Cuenta $cuenta=null, ?DateTime $fecha=null ){
 
 		try {
 
@@ -665,7 +665,7 @@ class UIVentaService  implements IEntityGridService{
 		}
 	}
 
-	public function getTotalesCuentaMes( Cuenta $cuenta=null, DateTime $fecha=null ){
+	public function getTotalesCuentaMes( ?Cuenta $cuenta=null, ?DateTime $fecha=null ){
 
 		try {
 
@@ -682,7 +682,7 @@ class UIVentaService  implements IEntityGridService{
 		}
 	}
 
-	public function getTotalesCuentaAnioPorMes( Cuenta $cuenta=null, $anio ){
+	public function getTotalesCuentaAnioPorMes( ?Cuenta $cuenta, $anio ){
 
 		try {
 

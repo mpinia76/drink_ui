@@ -133,6 +133,16 @@ class DrinkUIUtils {
 	 * @param $monto
 	 * @return string
 	 */
+	/**
+	 * PHP 8: "" o textos no numéricos en operaciones aritméticas lanzan TypeError
+	 * (en PHP 7 valían 0 con un warning). Devuelve el número o 0, como antes.
+	 * @param mixed $valor
+	 * @return int|float
+	 */
+	public static function num( $valor ){
+		return is_numeric($valor) ? $valor + 0 : 0;
+	}
+
 	public static function formatMontoToView( $monto, $simbolo=null ){
 
 		if( empty($monto) )
@@ -314,7 +324,7 @@ class DrinkUIUtils {
 		return $dt;*/
 	}
 
-	public static function addDays($date, $dateFormat="", $days){
+	public static function addDays($date, $dateFormat, $days){
 
 		$date->modify("+$days day");
 		return $date;
@@ -845,7 +855,7 @@ class DrinkUIUtils {
 			if(( $detalle->getProducto()->getOid() == $detallejson["producto_oid"] ) &&
 				( $detalle->getPrecioUnitario() == $detallejson["precioUnitario"] ) ){
 				$existe = true;
-				$detalle->setCantidad($detalle->getCantidad() + $detallejson["cantidad"]);
+				$detalle->setCantidad(self::num($detalle->getCantidad()) + self::num($detallejson["cantidad"]));
 				$indexExistente = $index;
 			}
 			$index++;
@@ -862,7 +872,8 @@ class DrinkUIUtils {
 			foreach ($oCombo->getProductos() as $producto) {
 
 				if ($detalle->getProducto()->getOid()==$producto->getProducto()->getOid()) {
-					$cantidad = $detalle->getCantidad()/$producto->getCantidad();
+					// PHP 8: dividir por 0 lanza DivisionByZeroError (en PHP 7 era warning y daba false)
+					$cantidad = (self::num($producto->getCantidad()) != 0) ? self::num($detalle->getCantidad())/self::num($producto->getCantidad()) : false;
 					break;
 				}
 			}
@@ -873,8 +884,8 @@ class DrinkUIUtils {
 	    $detallejson["costo"] = $detalle->getCosto();
 	    $detallejson["stockActualizado"] = $detalle->getStockActualizado();
 	    $detallejson["cantidad"] = $detalle->getCantidad();
-	    $detallejson["subtotal"] = round($detalle->getCantidad() * $detalle->getPrecioUnitario(),2);
-	    $detallejson["ganancia"] = round(($detalle->getCantidad() * $detalle->getPrecioUnitario())-$detalle->getCantidad() * $detalle->getCosto(),2);
+	    $detallejson["subtotal"] = round(self::num($detalle->getCantidad()) * self::num($detalle->getPrecioUnitario()),2);
+	    $detallejson["ganancia"] = round((self::num($detalle->getCantidad()) * self::num($detalle->getPrecioUnitario()))-self::num($detalle->getCantidad()) * self::num($detalle->getCosto()),2);
 		if($existe){
 
 			//unset($detalles[$indexExistente]);
@@ -939,7 +950,7 @@ class DrinkUIUtils {
 			if(( $devolucion->getProducto()->getOid() == $devolucionjson["producto_oid"] ) &&
 				( $devolucion->getPrecioUnitario() == $devolucionjson["precioUnitario"] ) ){
 				$existe = true;
-				$devolucion->setCantidad($devolucion->getCantidad() + $devolucionjson["cantidad"]);
+				$devolucion->setCantidad(self::num($devolucion->getCantidad()) + self::num($devolucionjson["cantidad"]));
 				$indexExistente = $index;
 			}
 			$index++;
@@ -952,7 +963,7 @@ class DrinkUIUtils {
 	    $devolucionjson["costo"] = $devolucion->getCosto();
 	    $devolucionjson["stockActualizado"] = $devolucion->getStockActualizado();
 	    $devolucionjson["cantidad"] = $devolucion->getCantidad();
-	    $devolucionjson["subtotal"] = round($devolucion->getCantidad() * $devolucion->getPrecioUnitario(),2);
+	    $devolucionjson["subtotal"] = round(self::num($devolucion->getCantidad()) * self::num($devolucion->getPrecioUnitario()),2);
 
 		if($existe){
 
@@ -1017,7 +1028,7 @@ class DrinkUIUtils {
 			if(( $detalle->getProducto()->getOid() == $detallejson["producto_oid"] ) &&
 				( $detalle->getPrecioUnitario() == $detallejson["precioUnitario"] ) ){
 				$existe = true;
-				$detalle->setCantidad($detalle->getCantidad() + $detallejson["cantidad"]);
+				$detalle->setCantidad(self::num($detalle->getCantidad()) + self::num($detallejson["cantidad"]));
 				$indexExistente = $index;
 			}
 			$index++;
@@ -1028,7 +1039,7 @@ class DrinkUIUtils {
 		$detallejson["producto_nombre"] = $detalle->getProducto()->getTipoProducto()->getNombre().' '.$detalle->getProducto()->getMarcaProducto()->getNombre().' '.$detalle->getProducto()->getNombre();
 	    $detallejson["precioUnitario"] = $detalle->getPrecioUnitario();
 	    $detallejson["cantidad"] = $detalle->getCantidad();
-	    $detallejson["subtotal"] = round($detalle->getCantidad() * $detalle->getPrecioUnitario(),2);
+	    $detallejson["subtotal"] = round(self::num($detalle->getCantidad()) * self::num($detalle->getPrecioUnitario()),2);
 
 		if($existe){
 
@@ -1092,7 +1103,7 @@ class DrinkUIUtils {
 			if(( $producto->getProducto()->getOid() == $productojson["producto_oid"] ) &&
 				( $producto->getPrecioUnitario() == $productojson["precioUnitario"] ) ){
 				$existe = true;
-				$producto->setCantidad($producto->getCantidad() + $productojson["cantidad"]);
+				$producto->setCantidad(self::num($producto->getCantidad()) + self::num($productojson["cantidad"]));
 				$indexExistente = $index;
 			}
 			$index++;
@@ -1103,7 +1114,7 @@ class DrinkUIUtils {
 		$productojson["producto_nombre"] = $producto->getProducto()->getTipoProducto()->getNombre().' '.$producto->getProducto()->getMarcaProducto()->getNombre().' '.$producto->getProducto()->getNombre();
 	    $productojson["precioUnitario"] = $producto->getPrecioUnitario();
 	    $productojson["cantidad"] = $producto->getCantidad();
-	    $productojson["subtotal"] = round($producto->getCantidad() * $producto->getPrecioUnitario(),1);
+	    $productojson["subtotal"] = round(self::num($producto->getCantidad()) * self::num($producto->getPrecioUnitario()),1);
 
 		if($existe){
 
@@ -1180,7 +1191,7 @@ class DrinkUIUtils {
 			if(( $detalle->getProducto()->getOid() == $detallejson["producto_oid"] ) &&
 				( $detalle->getPrecioUnitario() == $detallejson["precioUnitario"] ) ){
 				$existe = true;
-				$detalle->setCantidad($detalle->getCantidad() + $detallejson["cantidad"]);
+				$detalle->setCantidad(self::num($detalle->getCantidad()) + self::num($detallejson["cantidad"]));
 				$indexExistente = $index;
 			}
 			$index++;
@@ -1191,7 +1202,7 @@ class DrinkUIUtils {
 		$detallejson["producto_nombre"] = $detalle->getProducto()->getTipoProducto()->getNombre().' '.$detalle->getProducto()->getMarcaProducto()->getNombre().' '.$detalle->getProducto()->getNombre();
 	    $detallejson["precioUnitario"] = $detalle->getPrecioUnitario();
 	    $detallejson["cantidad"] = $detalle->getCantidad();
-	    $detallejson["subtotal"] = round($detalle->getCantidad() * $detalle->getPrecioUnitario(),2);
+	    $detallejson["subtotal"] = round(self::num($detalle->getCantidad()) * self::num($detalle->getPrecioUnitario()),2);
 
 		if($existe){
 

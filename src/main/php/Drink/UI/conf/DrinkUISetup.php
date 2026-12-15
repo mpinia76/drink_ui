@@ -70,6 +70,9 @@ class DrinkUISetup {
 		ini_set('memory_limit', '-1');
 		ini_set('max_execution_time', '0');
 		ini_set('display_errors', '0');
+		// PHP 8.1+: librerías viejas del vendor (niktux/addendum, log4php) emiten deprecations
+		// en cada request; no las registramos para no llenar el log.
+		error_reporting(E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED);
 		date_default_timezone_set('America/Argentina/Buenos_Aires');
 		include_once dirname(__DIR__) . "/conf/errorHandler.php";
 	}

@@ -53,7 +53,7 @@ function myErrorHandler($errno, $errstr, $errfile, $errline){
 function fatalErrorShutdownHandler()
 {
   $last_error = error_get_last();
-  if ($last_error['type'] === E_ERROR) {
+  if ($last_error !== null && $last_error['type'] === E_ERROR) {
     // fatal error
     myErrorHandler(E_ERROR, $last_error['message'], $last_error['file'], $last_error['line']);
   }

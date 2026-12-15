@@ -218,7 +218,7 @@ class UIPedidoService  implements IEntityGridService{
 	}
 
 
-	public function getTotalesCuenta( Cuenta $cuenta=null, \DateTime $fecha=null ){
+	public function getTotalesCuenta( ?Cuenta $cuenta=null, ?\DateTime $fecha=null ){
 
 		try {
 

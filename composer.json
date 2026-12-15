@@ -3,19 +3,19 @@
         "psr-0": {
             "Drink\\UI": "src/main/php",
             "Drink\\UI\\Test": "src/test/php",
-            "Drink\\Core": "D:/Documents/Mis Webs/drink_core/src/main/php",
-            "Cose": "D:/Documents/Mis Webs/codnet_services/cose/src/main/php",
-        	"Cose\\Security": "D:/Documents/Mis Webs/codnet_services/cose_security/src/main/php",
-        	"Cose\\Catalogo": "D:/Documents/Mis Webs/codnet_services/cose_catalogo/src/main/php",
-        	"Cose\\Crud": "D:/Documents/Mis Webs/codnet_services/cose_crud/src/main/php",
-        	"Rasty": "D:/Documents/Mis Webs/rasty/phprasty/src/main/php",
-			"Rasty\\Grid": "D:/Documents/Mis Webs/rasty/phprasty_grid/src/main/php",
-        	"Rasty\\Layout": "D:/Documents/Mis Webs/rasty/phprasty_layout/src/main/php",
-        	"Rasty\\Forms": "D:/Documents/Mis Webs/rasty/phprasty_forms/src/main/php",
-        	"Rasty\\Menu": "D:/Documents/Mis Webs/rasty/phprasty_menu/src/main/php",
-        	"Rasty\\Catalogo": "D:/Documents/Mis Webs/rasty/phprasty_catalogo/src/main/php",
-        	"Rasty\\Crud": "D:/Documents/Mis Webs/rasty/phprasty_crud/src/main/php",
-        	"Rasty\\Security": "D:/Documents/Mis Webs/rasty/phprasty_security/src/main/php"
+            "Drink\\Core": "../drink_core/src/main/php",
+            "Cose": "../codnet_services/cose/src/main/php",
+        	"Cose\\Security": "../codnet_services/cose_security/src/main/php",
+        	"Cose\\Catalogo": "../codnet_services/cose_catalogo/src/main/php",
+        	"Cose\\Crud": "../codnet_services/cose_crud/src/main/php",
+        	"Rasty": ["../rasty/phprasty/src/main/php", "../codnet_services/phprasty/src/main/php"],
+			"Rasty\\Grid": ["../rasty/phprasty_grid/src/main/php", "../codnet_services/phprasty_grid/src/main/php"],
+        	"Rasty\\Layout": ["../rasty/phprasty_layout/src/main/php", "../codnet_services/phprasty_layout/src/main/php"],
+        	"Rasty\\Forms": ["../rasty/phprasty_forms/src/main/php", "../codnet_services/phprasty_forms/src/main/php"],
+        	"Rasty\\Menu": ["../rasty/phprasty_menu/src/main/php", "../codnet_services/phprasty_menu/src/main/php"],
+        	"Rasty\\Catalogo": ["../rasty/phprasty_catalogo/src/main/php", "../codnet_services/phprasty_catalogo/src/main/php"],
+        	"Rasty\\Crud": ["../rasty/phprasty_crud/src/main/php", "../codnet_services/phprasty_crud/src/main/php"],
+        	"Rasty\\Security": ["../rasty/phprasty_security/src/main/php", "../codnet_services/phprasty_security/src/main/php"]
         }
     },
     "repositories": [
@@ -37,20 +37,28 @@
                 },
                 "target-dir": "Rasty"
             }
-        }
+        },
+      {
+        "type": "vcs",
+        "url": "https://github.com/beberlei/DoctrineExtensions"
+      }
     ],
     "require": {
         "apache/log4php": "2.3.0",
-        "doctrine/orm": "2.6.2",
+      "doctrine/common": "^3.0.3",
+        "doctrine/orm": "^2.19",
         "symfony/expression-language": "~3.4|~4.0",
         "symfony/dependency-injection": "~3.4|~4.0",
         "doctrine/annotations": "~1.0",
-        "doctrine/common": "2.8.1",
+
         "niktux/addendum": "dev-master",
         "dompdf/dompdf" : "dev-master",
         "realityking/pchart": "dev-master",
-        "beberlei/DoctrineExtensions": "dev-master",
-        "mobiledetect/mobiledetectlib": "dev-master"
+        "beberlei/doctrineextensions": "dev-master",
+      "mobiledetect/mobiledetectlib": "2.8.x-dev",
+        "doctrine/cache": "1.12.1"
+    },
+    "config": {
+        "platform": { "php": "7.3.0" }
     }
-    
 }
