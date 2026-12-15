@@ -28,7 +28,7 @@ class PreciosXLS extends DrinkPage{
 	}
 
 	public function getTitle(){
-		return date('YmdHis').'_'.precios;
+		return date('YmdHis').'_'.'precios';
 	}
 
 	
