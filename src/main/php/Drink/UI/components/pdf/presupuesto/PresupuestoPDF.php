@@ -45,6 +45,9 @@ class PresupuestoPDF extends RastyComponent{
 		
 		$presupuesto = $this->getPresupuesto();
 		$xtpl->assign( "APP_PATH", RastyConfig::getInstance()->getAppPath() );
+		// dompdf 2.x bloquea archivos locales fuera de su chroot: embebemos el logo en base64
+		$logoFile = rtrim(RastyConfig::getInstance()->getAppPath(), '/') . '/css/images/cabecera_pdf.jpg';
+		$xtpl->assign( "LOGO_SRC", is_file($logoFile) ? 'data:image/jpeg;base64,' . base64_encode(file_get_contents($logoFile)) : '' );
 		if( !empty($presupuesto )){
 			
 			$oVendedor = UIServiceFactory::getUIVendedorService()->get( $presupuesto->getVendedor()->getOid() );
