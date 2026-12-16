@@ -61,6 +61,10 @@ class ProductosPDF extends RastyComponent{
 		// dompdf 2.x bloquea archivos locales fuera de su chroot: embebemos el logo en base64
 		$logoFile = rtrim(RastyConfig::getInstance()->getAppPath(), '/') . '/css/images/cabecera_pdf.jpg';
 		$xtpl->assign( "LOGO_SRC", is_file($logoFile) ? 'data:image/jpeg;base64,' . base64_encode(file_get_contents($logoFile)) : '' );
+		$iconFile = rtrim(RastyConfig::getInstance()->getAppPath(), '/') . '/css/images/whatsapp.png';
+		$xtpl->assign( "WHATSAPP_SRC", is_file($iconFile) ? 'data:image/png;base64,' . base64_encode(file_get_contents($iconFile)) : '' );
+		$iconFile = rtrim(RastyConfig::getInstance()->getAppPath(), '/') . '/css/images/mail.png';
+		$xtpl->assign( "MAIL_SRC", is_file($iconFile) ? 'data:image/png;base64,' . base64_encode(file_get_contents($iconFile)) : '' );
 		$xtpl->assign( "fecha", DrinkUIUtils::formatDateTimeToView(new Datetime()) );
 		$oVendedor = UIServiceFactory::getUIVendedorService()->get( $productoCriteria->getVendedor()->getOid() );
 
