@@ -49,6 +49,10 @@ class PagarGasto extends Action{
 			//recuperamos la cuenta
 			$cuenta = UIServiceFactory::getUICuentaService()->get( $cuentaOid );
 
+			//si se paga con la caja (efectivo), tiene que haber una jornada abierta.
+			if( $cuenta->getOid() == DrinkUtils::DRINK_CAJA_DEFAULT )
+				DrinkUIUtils::checkJornadaCajaAbierta();
+
 			$user = RastySecurityContext::getUser();
 			$user = DrinkUtils::getUserByUsername($user->getUsername());
 			

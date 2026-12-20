@@ -1,0 +1,63 @@
+<!-- BEGIN: main-->
+<style>
+.jornadas_caja{ padding: 20px 30px !important; }
+.jornadas_caja table{ width: 100%; border-collapse: collapse; font-size: 10pt; }
+.jornadas_caja td, .jornadas_caja th{ padding: 6px 6px; border-bottom: 1px solid #ddd; vertical-align: top; }
+.jornadas_caja td.monto, .jornadas_caja th.monto{ text-align: right; white-space: nowrap; }
+.jornadas_caja tr.abierta td{ background: #fff6d6; }
+.jornadas_caja .acciones{ margin-bottom: 15px; }
+.jornadas_caja .acciones a{ font-size: 13pt; padding: 8px 18px; margin-right: 10px; }
+.jornadas_caja .obs{ color:#666; font-size: 9pt; }
+</style>
+
+<div id="editar">
+
+	<div align="justify">
+		<p class="titulo">{title}</p>
+	</div>
+
+	<fieldset class="jornadas_caja">
+		<legend>{legend}</legend>
+
+		<div class="acciones">
+			<a class="button" href="{linkAccion}">{lbl_accion}</a>
+		</div>
+
+		<table>
+			<tr>
+				<th>{lbl_fecha}</th>
+				<th>{lbl_apertura}</th>
+				<th>{lbl_cierre}</th>
+				<th class="monto">{lbl_montoInicial}</th>
+				<th class="monto">{lbl_ingresos}</th>
+				<th class="monto">{lbl_egresos}</th>
+				<th class="monto">{lbl_esperado}</th>
+				<th class="monto">{lbl_montoCierre}</th>
+				<th class="monto">{lbl_diferencia}</th>
+			</tr>
+			<!-- BEGIN: jornada -->
+			<tr class="{css}">
+				<td>{fecha}</td>
+				<td>{horaApertura}<br/><span class="obs">{userApertura}</span><!-- BEGIN: obs_ap --><br/><span class="obs">{obsApertura}</span><!-- END: obs_ap --></td>
+				<td>{horaCierre}<br/><span class="obs">{userCierre}</span><!-- BEGIN: obs_ci --><br/><span class="obs">{obsCierre}</span><!-- END: obs_ci --></td>
+				<td class="monto">{montoInicial}</td>
+				<td class="monto">{ingresos}</td>
+				<td class="monto">{egresos}</td>
+				<td class="monto">{esperado}</td>
+				<td class="monto">{montoCierre}</td>
+				<td class="monto">{diferencia}</td>
+			</tr>
+			<!-- END: jornada -->
+			<!-- BEGIN: sin_jornadas -->
+			<tr><td colspan="9"><i>{msg_sin_jornadas}</i></td></tr>
+			<!-- END: sin_jornadas -->
+		</table>
+	</fieldset>
+
+	<!-- BEGIN: msg_error -->
+	<fieldset class="ui-state-error">
+			{msg}
+	</fieldset>
+	<!-- END: msg_error -->
+</div>
+<!-- END: main-->

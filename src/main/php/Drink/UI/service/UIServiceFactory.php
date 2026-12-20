@@ -242,4 +242,12 @@ class UIServiceFactory {
 	
 		return UIProveedorService::getInstance();	
 	}
+
+	/**
+	 * @return UIJornadaCajaService
+	 */
+	public static function getUIJornadaCajaService(){
+
+		return UIJornadaCajaService::getInstance();
+	}
 }

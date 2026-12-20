@@ -1,0 +1,113 @@
+<!-- BEGIN: main-->
+<style>
+.jornada_left{ width: 55%; float:left; }
+.jornada_right{ width: 45%; float:right; }
+.jornada_caja{ padding: 20px 30px !important; }
+.jornada_caja table{ width: 100%; border-collapse: collapse; }
+.jornada_caja td, .jornada_caja th{ padding: 6px 8px; border-bottom: 1px solid #ddd; }
+.jornada_caja td.monto, .jornada_caja th.monto{ text-align: right; white-space: nowrap; }
+.jornada_caja tr.total td{ font-weight: bold; font-size: 13pt; border-top: 2px solid #333; }
+.jornada_caja label{ display:block; margin-top: 12px; font-weight: bold; }
+.jornada_caja input[type="text"]{ width: 100%; font-size: 16pt; padding: 6px; }
+.jornada_caja .diferencia{ font-size: 15pt; margin-top: 14px; }
+.jornada_caja .acciones{ margin-top: 20px; }
+.jornada_caja .acciones input, .jornada_caja .acciones a{ font-size: 13pt; padding: 8px 18px; margin-right: 10px; }
+.jornada_caja .aviso{ color: #b00; font-weight: bold; }
+</style>
+
+<div id="editar">
+
+	<div align="justify">
+		<p class="titulo">{title}</p>
+	</div>
+
+	<!-- BEGIN: sin_abierta -->
+	<fieldset class="jornada_caja">
+		<legend>{legend}</legend>
+		<p>{msg_sin_abierta}</p>
+		<div class="acciones">
+			<a class="button" href="{linkAbrir}">{lbl_ir_abrir}</a>
+			<a href="{linkHistorial}">{lbl_historial}</a>
+		</div>
+	</fieldset>
+	<!-- END: sin_abierta -->
+
+	<!-- BEGIN: cerrar -->
+	<div class="jornada_left">
+	<fieldset class="jornada_caja">
+		<legend>{legend_resumen}</legend>
+
+		<p>{lbl_apertura}: <b>{horaApertura}</b> ({userApertura})</p>
+		<!-- BEGIN: aviso_otro_dia -->
+		<p class="aviso">{msg_otro_dia}</p>
+		<!-- END: aviso_otro_dia -->
+
+		<table>
+			<tr><th>{lbl_concepto}</th><th class="monto">{lbl_ingresos}</th><th class="monto">{lbl_egresos}</th></tr>
+			<tr><td>{lbl_montoInicial}</td><td class="monto">{montoInicial}</td><td class="monto"></td></tr>
+			<!-- BEGIN: concepto -->
+			<tr><td>{concepto}</td><td class="monto">{concepto_ingresos}</td><td class="monto">{concepto_egresos}</td></tr>
+			<!-- END: concepto -->
+			<!-- BEGIN: sin_movimientos -->
+			<tr><td colspan="3"><i>{msg_sin_movimientos}</i></td></tr>
+			<!-- END: sin_movimientos -->
+			<tr class="total"><td>{lbl_esperado}</td><td class="monto" colspan="2">{esperado}</td></tr>
+		</table>
+	</fieldset>
+	</div>
+
+	<div class="jornada_right">
+	<fieldset class="jornada_caja">
+		<legend>{legend}</legend>
+
+		<form id="form_cerrar_caja" action="{action}" method="post" onsubmit="return confirm('{msg_confirmar}');">
+
+			<input type="hidden" name="jornadaOid" value="{jornadaOid}" />
+
+			<label for="montoCierre">{lbl_montoCierre} *</label>
+			<input type="text" id="montoCierre" name="montoCierre" value="" autocomplete="off" autofocus oninput="jornadaCajaDiferencia();" />
+
+			<div class="diferencia">{lbl_diferencia}: <b id="diferencia">-</b></div>
+
+			<label for="observaciones">{lbl_observaciones}</label>
+			<input type="text" id="observaciones" name="observaciones" value="" maxlength="255" />
+
+			<div class="acciones">
+				<input type="submit" value="{lbl_cerrar}" />
+				<a href="{linkHistorial}">{lbl_historial}</a>
+			</div>
+		</form>
+	</fieldset>
+	</div>
+	<div style="clear:both;"></div>
+
+	<script type="text/javascript">
+	var jornadaCajaEsperado = {esperado_js};
+	function jornadaCajaParse(v){
+		v = (v || '').replace(/\$/g,'').replace(/\s/g,'');
+		if( v === '' ) return null;
+		if( v.indexOf(',') >= 0 ){ v = v.replace(/\./g,'').replace(',', '.'); }
+		else if( /^\d\d?\d?(\.\d\d\d)+$/.test(v) ){ v = v.replace(/\./g,''); }
+		var n = parseFloat(v);
+		return isNaN(n) ? null : n;
+	}
+	function jornadaCajaDiferencia(){
+		var el = document.getElementById('diferencia');
+		var n = jornadaCajaParse( document.getElementById('montoCierre').value );
+		if( n === null ){ el.innerHTML = '-'; el.style.color = ''; return; }
+		var d = Math.round( (n - jornadaCajaEsperado) * 100 ) / 100;
+		var txt = Math.abs(d).toLocaleString('es-AR', {minimumFractionDigits:2, maximumFractionDigits:2});
+		if( d > 0 ){ el.innerHTML = 'sobran $' + txt; el.style.color = '#06c'; }
+		else if( d < 0 ){ el.innerHTML = 'faltan $' + txt; el.style.color = '#c00'; }
+		else { el.innerHTML = 'cierra justo'; el.style.color = '#080'; }
+	}
+	</script>
+	<!-- END: cerrar -->
+
+	<!-- BEGIN: msg_error -->
+	<fieldset class="ui-state-error">
+			{msg}
+	</fieldset>
+	<!-- END: msg_error -->
+</div>
+<!-- END: main-->

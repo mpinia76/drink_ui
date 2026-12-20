@@ -685,5 +685,18 @@ abstract class DrinkPage extends RastyPage{
 
 
 
+
+	public function getLinkJornadaCajaAbrir(){
+		return LinkBuilder::getPageUrl( "JornadaCajaAbrir" ) ;
+	}
+
+	public function getLinkJornadaCajaCerrar(){
+		return LinkBuilder::getPageUrl( "JornadaCajaCerrar" ) ;
+	}
+
+	public function getLinkJornadasCaja(){
+		return LinkBuilder::getPageUrl( "JornadasCaja" ) ;
+	}
+
 }
 ?>

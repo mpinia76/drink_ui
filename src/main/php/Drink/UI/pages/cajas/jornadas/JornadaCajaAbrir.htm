@@ -1,0 +1,54 @@
+<!-- BEGIN: main-->
+<style>
+.jornada_caja{ max-width: 640px; padding: 25px 40px !important; }
+.jornada_caja label{ display:block; margin-top: 12px; font-weight: bold; }
+.jornada_caja input[type="text"]{ width: 100%; font-size: 16pt; padding: 6px; }
+.jornada_caja .ayuda{ color: #666; font-size: 10pt; margin-top: 4px; }
+.jornada_caja .acciones{ margin-top: 20px; }
+.jornada_caja .acciones input, .jornada_caja .acciones a{ font-size: 13pt; padding: 8px 18px; margin-right: 10px; }
+</style>
+
+<div id="editar">
+
+	<div align="justify">
+		<p class="titulo">{title}</p>
+	</div>
+
+	<!-- BEGIN: ya_abierta -->
+	<fieldset class="jornada_caja">
+		<legend>{legend}</legend>
+		<p>{msg_ya_abierta}</p>
+		<div class="acciones">
+			<a class="button" href="{linkCerrar}">{lbl_ir_cerrar}</a>
+		</div>
+	</fieldset>
+	<!-- END: ya_abierta -->
+
+	<!-- BEGIN: form_abrir -->
+	<fieldset class="jornada_caja">
+		<legend>{legend}</legend>
+
+		<form id="form_abrir_caja" action="{action}" method="post">
+
+			<label for="montoInicial">{lbl_montoInicial} *</label>
+			<input type="text" id="montoInicial" name="montoInicial" value="{montoInicial}" autocomplete="off" autofocus />
+			<div class="ayuda">{ayuda_montoInicial}</div>
+
+			<label for="observaciones">{lbl_observaciones}</label>
+			<input type="text" id="observaciones" name="observaciones" value="" maxlength="255" />
+
+			<div class="acciones">
+				<input type="submit" value="{lbl_abrir}" />
+				<a href="{linkHistorial}">{lbl_historial}</a>
+			</div>
+		</form>
+	</fieldset>
+	<!-- END: form_abrir -->
+
+	<!-- BEGIN: msg_error -->
+	<fieldset class="ui-state-error">
+			{msg}
+	</fieldset>
+	<!-- END: msg_error -->
+</div>
+<!-- END: main-->

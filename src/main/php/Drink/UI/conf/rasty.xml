@@ -80,6 +80,11 @@
 	<page name="MovimientosVenta"   location="pages/ventas/MovimientosVenta.page" url="ventas/movimientos"/>
 	<page name="MovimientosCtaCte"   location="pages/clientes/MovimientosCtaCte.page" url="clientes/ctacte/movimientos"/>
 	<page name="MovimientosGasto"   location="pages/gastos/MovimientosGasto.page" url="gastos/movimientos"/>
+
+	<!-- jornada de caja (apertura / cierre diario) -->
+	<page name="JornadaCajaAbrir"   location="pages/cajas/jornadas/JornadaCajaAbrir.page" url="caja/abrir"/>
+	<page name="JornadaCajaCerrar"   location="pages/cajas/jornadas/JornadaCajaCerrar.page" url="caja/cerrar"/>
+	<page name="JornadasCaja"   location="pages/cajas/jornadas/JornadasCaja.page" url="caja/jornadas"/>
 	<page name="MovimientosPedido"   location="pages/pedidos/MovimientosPedido.page" url="pedidos/movimientos"/>
 
 
@@ -265,6 +270,10 @@
 
 	<action name="AgregarGasto" class="Drink\UI\actions\gastos\AgregarGasto" url="gastos/agregar"/>
 	<action name="PagarGasto" class="Drink\UI\actions\gastos\PagarGasto" url="gastos/pagar"/>
+
+	<!-- jornada de caja (apertura / cierre diario) -->
+	<action name="AbrirJornadaCaja" class="Drink\UI\actions\cajas\AbrirJornadaCaja" url="caja/abrir"/>
+	<action name="CerrarJornadaCaja" class="Drink\UI\actions\cajas\CerrarJornadaCaja" url="caja/cerrar"/>
 	<action name="AnularGasto" class="Drink\UI\actions\gastos\AnularGasto" url="gastos/anular"/>
 
 	<action name="AgregarProducto" class="Drink\UI\actions\productos\AgregarProducto" url="productos/agregar"/>

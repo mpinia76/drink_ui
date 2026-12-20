@@ -25,6 +25,7 @@ use Drink\Core\model\DetallePresupuesto;
 
 use Drink\Core\model\EstadoPresupuesto;
 
+use Rasty\exception\RastyException;
 use Rasty\utils\RastyUtils;
 use Rasty\utils\Logger;
 
@@ -1263,4 +1264,44 @@ class DrinkUIUtils {
 
 
 
+
+	/**
+	 * parsea un monto ingresado por el usuario: acepta "15000", "15000,50",
+	 * "15.000", "15.000,50", "15000.50" y "$ 15.000".
+	 * @return float|null null si no es un número válido.
+	 */
+	public static function parseMontoFromView( $value ){
+
+		$value = trim( str_replace(array('$', ' '), '', (string)$value) );
+
+		if( $value === '' )
+			return null;
+
+		if( strpos($value, ',') !== false ){
+			//formato argentino: punto = miles, coma = decimales.
+			$value = str_replace('.', '', $value);
+			$value = str_replace(',', '.', $value);
+		}elseif( preg_match('/^\d{1,3}(\.\d{3})+$/', $value) ){
+			//"15.000" => miles
+			$value = str_replace('.', '', $value);
+		}
+
+		return is_numeric($value) ? floatval($value) : null;
+	}
+
+	/**
+	 * si está configurado que se exija caja abierta y no la hay, lanza excepción.
+	 * Usar en las acciones que mueven la caja (ventas, cobros, pagos).
+	 * @throws RastyException
+	 */
+	public static function checkJornadaCajaAbierta(){
+
+		if( !DrinkUtils::DRINK_EXIGIR_JORNADA_CAJA )
+			return;
+
+		$jornada = UIServiceFactory::getUIJornadaCajaService()->getJornadaAbierta();
+
+		if( $jornada == null )
+			throw new RastyException( "jornadaCaja.cerrada.error" );
+	}
 }

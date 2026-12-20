@@ -38,6 +38,9 @@ class CobrarVentaEfectivo extends Action{
 		$forward->addParam( "ventaOid", $ventaOid );
 		try {
 
+			//no se vende / cobra en efectivo sin caja abierta.
+			DrinkUIUtils::checkJornadaCajaAbierta();
+
 			
 			//la recuperamos la venta.
 			$venta = UIServiceFactory::getUIVentaService()->get( $ventaOid );

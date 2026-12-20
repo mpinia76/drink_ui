@@ -84,6 +84,7 @@ class AdminHome extends DrinkPage{
 		$this->parseStockMinimo($xtpl);
 
 		$this->parseLinks($xtpl);
+		$this->parseJornadaCaja($xtpl);
 
 		$this->parseSaldos($xtpl);
 
@@ -386,6 +387,27 @@ class AdminHome extends DrinkPage{
 
 	}
 
+
+	/**
+	 * tile de apertura / cierre de caja.
+	 */
+	public function parseJornadaCaja( XTemplate $xtpl ){
+
+		$jornada = UIServiceFactory::getUIJornadaCajaService()->getJornadaAbierta();
+
+		if( $jornada == null ){
+			$xtpl->assign("jornadaCaja_label", $this->localize("jornadaCaja.abrir") );
+			$xtpl->assign("jornadaCaja_detalle", $this->localize("jornadaCaja.home.cerrada") );
+			$xtpl->assign("jornadaCaja_css", "bg-red" );
+			$xtpl->assign("linkJornadaCaja", $this->getLinkJornadaCajaAbrir() );
+		}else{
+			$xtpl->assign("jornadaCaja_label", $this->localize("jornadaCaja.cerrar") );
+			$xtpl->assign("jornadaCaja_detalle", DrinkUIUtils::formatMessage( $this->localize("jornadaCaja.home.abierta"),
+					array( DrinkUIUtils::formatDateTimeToView($jornada->getHoraApertura()) ) ) );
+			$xtpl->assign("jornadaCaja_css", "bg-green" );
+			$xtpl->assign("linkJornadaCaja", $this->getLinkJornadaCajaCerrar() );
+		}
+	}
 
 	public function getType(){
 

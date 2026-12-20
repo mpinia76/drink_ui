@@ -39,6 +39,9 @@ class AgregarVenta extends Action{
 		
 		try {
 
+			//no se vende / cobra en efectivo sin caja abierta.
+			DrinkUIUtils::checkJornadaCajaAbierta();
+
 			//creamos un nuevo venta.
 			$venta = new Venta();
 			

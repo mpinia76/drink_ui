@@ -1,0 +1,7 @@
+<rasty specificationClass="Drink\UI\pages\cajas\jornadas\JornadaCajaAbrir" templateLocation="pages/cajas/jornadas/JornadaCajaAbrir.htm">
+
+	<param name="layoutType" value="str:DrinkMetroLayout" />
+
+	<param name="error" value="get:error" />
+
+</rasty>
