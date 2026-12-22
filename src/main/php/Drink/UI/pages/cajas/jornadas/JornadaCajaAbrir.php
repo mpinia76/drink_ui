@@ -48,15 +48,9 @@ class JornadaCajaAbrir extends DrinkPage{
 
 		}else{
 
-			//sugerimos como monto inicial lo que se contó en el último cierre.
+			//sin sugerencia: se retira plata entre un día y otro, lo contado al cierre
+			//no es lo que hay al abrir.
 			$montoSugerido = "";
-			$ultimoCierre = 0;
-			$ultima = UIServiceFactory::getUIJornadaCajaService()->getUltimaCerrada();
-			if( $ultima != null ){
-				$ultimoCierre = (float)$ultima->getMontoCierre();
-				$montoSugerido = number_format( $ultimoCierre, 2, ',', '.' );
-			}
-			$xtpl->assign( "ultimoCierre_js", number_format( $ultimoCierre, 2, '.', '' ) );
 
 			$xtpl->assign( "action", LinkBuilder::getActionUrl( "AbrirJornadaCaja" ) );
 			$xtpl->assign( "montoInicial", $montoSugerido );

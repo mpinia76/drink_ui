@@ -46,7 +46,6 @@
 	</fieldset>
 
 	<script type="text/javascript">
-	var jornadaCajaUltimoCierre = {ultimoCierre_js};
 	function jornadaCajaParse(v){
 		v = (v || '').replace(/\$/g,'').replace(/\s/g,'');
 		if( v === '' ) return null;
@@ -65,11 +64,10 @@
 	function jornadaCajaValidarInicial(){
 		var n = jornadaCajaParse( document.getElementById('montoInicial').value );
 		if( n === null ) return true;
-		var sospechoso = (jornadaCajaUltimoCierre >= 10000 && n < jornadaCajaUltimoCierre * 0.1)
-			|| (n > 0 && n < 1000);
+		// sólo el error típico de tipeo: "173,57" queriendo decir 173.570
+		var sospechoso = (n > 0 && n < 1000);
 		if( sospechoso ){
 			return confirm('Ojo: vas a abrir la caja con ' + jornadaCajaFormato(n)
-				+ (jornadaCajaUltimoCierre > 0 ? ' y el ultimo cierre conto ' + jornadaCajaFormato(jornadaCajaUltimoCierre) : '')
 				+ '.\nSi querias poner miles, escribilo sin coma (ej: 173470).\n\nAbrir igual?');
 		}
 		return true;

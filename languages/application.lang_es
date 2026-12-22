@@ -1661,7 +1661,7 @@
 	"jornadaCaja.ingresos": "Ingresos",
 	"jornadaCaja.egresos": "Egresos",
 	"jornadaCaja.montoInicial": "Efectivo inicial",
-	"jornadaCaja.montoInicial.ayuda": "Contá la plata que hay en la caja al arrancar. Se sugiere lo contado en el último cierre.",
+	"jornadaCaja.montoInicial.ayuda": "Contá la plata que hay en la caja al arrancar. Escribilo sin coma (ej: 173470).",
 	"jornadaCaja.montoCierre": "Efectivo contado",
 	"jornadaCaja.esperado": "Debería haber",
 	"jornadaCaja.diferencia": "Diferencia",
