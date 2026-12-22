@@ -88,6 +88,10 @@ class VentaCobrar extends DrinkPage{
             $xtpl->assign( "linkCobrarEfectivo", $this->getLinkActionCobrarVentaEfectivo($this->getVenta()) );
             $xtpl->parse( "main.forma_pago_caja");
 
+            $xtpl->assign( "lbl_transferencia", $this->localize( "forma.pago.transferencia") );
+            $xtpl->assign( "linkCobrarTransferencia", $this->getLinkActionCobrarVentaTransferencia($this->getVenta()) );
+            $xtpl->parse( "main.forma_pago_transferencia");
+
 
             $xtpl->assign("linkCobrarTarjeta", $this->getLinkCobrarVentaTarjeta($this->getVenta()));
             $xtpl->parse("main.forma_pago_tarjeta");

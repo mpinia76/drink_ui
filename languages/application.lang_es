@@ -922,6 +922,13 @@
 
 	"forma.pago.efectivo": "Efectivo",
 	"forma.pago.tarjeta": "Tarjeta",
+	"forma.pago.transferencia": "Transferencia",
+	"menu.movimientos_transferencias": "Movimientos Transferencias",
+	"transferencias.movimientos.title": "Movimientos de transferencias",
+	"transferencias.movimientos.buscar": "Movimientos de transferencias",
+	"cobrarCtaCte.formaPago": "Forma de pago",
+	"cobrarCtaCte.formaPago.elegir": "- elegí cómo pagó -",
+	"cobrarCtaCte.formaPago.required": "Elegí la forma de pago: Transferencia o Efectivo.",
 	"forma.pago.ctacte": "Cuenta Corriente",
 	"forma.pago.cajaChica": "Caja chica",
 	"forma.pago.bapro": "BAPRO",

@@ -137,6 +137,9 @@ class AdminMovimientos extends DrinkPage{
 			$xtpl->assign("saldo_cajaTarjeta", DrinkUIUtils::formatMontoToView( UIServiceFactory::getUIMovimientoCajaService()->getTotalesTarjetasDia(new Datetime())) );
 			$xtpl->assign("saldo_cajaCtaCte", DrinkUIUtils::formatMontoToView( UIServiceFactory::getUIMovimientoCajaService()->getTotalesCtasCtesDia(new Datetime())) );
 
+			$xtpl->assign("menu_transferencias", $this->localize("menu.movimientos_transferencias") );
+			$xtpl->assign("saldo_transferencias", DrinkUIUtils::formatMontoToView( UIServiceFactory::getUIMovimientoCajaService()->getTotalesTransferenciasDia(new Datetime())) );
+			$xtpl->assign("linkMovimientosTransferencias", $this->getLinkMovimientosTransferencias());
 			$xtpl->assign("linkMovimientosCaja", $this->getLinkMovimientosCaja());
 			$xtpl->assign("linkMovimientosCajaTarjeta", $this->getLinkMovimientosCajaTarjeta());
 			$xtpl->assign("linkMovimientosCajaCtaCte", $this->getLinkMovimientosCajaCtaCte());

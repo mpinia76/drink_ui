@@ -10,6 +10,7 @@ use Drink\Core\model\CuentaCorriente;
 
 use Drink\UI\service\UIServiceFactory;
 
+use Exception;
 use Rasty\actions\Action;
 use Rasty\actions\Forward;
 use Rasty\utils\RastyUtils;
@@ -47,7 +48,20 @@ class CobrarCuentaCorriente extends Action{
 		try {
 
 			$cliente = UIServiceFactory::getUIClienteService()->get($clienteOid);
-			$destino = UIServiceFactory::getUICuentaService()->get(1);
+			//efectivo -> caja (exige caja abierta); transferencia -> cuenta Transferencias.
+			$formaPago = RastyUtils::getParamPOST("formaPago");
+			if( $formaPago == "transferencia" ){
+				try{
+					$destino = DrinkUtils::getCuentaTransferencias();
+				}catch(Exception $ex){
+					throw new RastyException( $ex->getMessage() );
+				}
+			}elseif( $formaPago == "efectivo" ){
+				DrinkUIUtils::checkJornadaCajaAbierta();
+				$destino = UIServiceFactory::getUICuentaService()->get(1);
+			}else{
+				throw new RastyException("cobrarCtaCte.formaPago.required");
+			}
 
 			UIServiceFactory::getUICuentaCorrienteService()->cobrarDeuda($cliente, $destino, $monto, $observaciones);
 

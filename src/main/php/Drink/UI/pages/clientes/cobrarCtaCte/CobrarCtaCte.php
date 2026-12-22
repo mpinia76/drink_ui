@@ -53,6 +53,11 @@ class CobrarCtaCte extends DrinkPage{
 		$xtpl->assign("lbl_monto",  $this->localize( "cobrarCtaCte.monto" ) );
 		$xtpl->assign("lbl_observaciones",  $this->localize( "cobrarCtaCte.observaciones" ) );
 		$xtpl->assign("lbl_cliente",  $this->localize( "cobrarCtaCte.cliente" ) );
+		$xtpl->assign("lbl_formaPago",  $this->localize( "cobrarCtaCte.formaPago" ) );
+		$xtpl->assign("lbl_formaPago_elegir",  $this->localize( "cobrarCtaCte.formaPago.elegir" ) );
+		$xtpl->assign("lbl_transferencia",  $this->localize( "forma.pago.transferencia" ) );
+		$xtpl->assign("lbl_efectivo",  $this->localize( "forma.pago.efectivo" ) );
+		$xtpl->assign("msg_formaPago_requerida",  $this->localize( "cobrarCtaCte.formaPago.required" ) );
 		//$xtpl->assign("lbl_destino",  $this->localize( "cobrarCtaCte.destino" ) );
 		
 		$xtpl->assign("ctacte_legend",  $this->localize( "cobrarCtaCte.ctacte_legend" ) );

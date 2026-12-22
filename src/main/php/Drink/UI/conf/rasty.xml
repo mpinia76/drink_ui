@@ -75,6 +75,7 @@
 	<page name="VentaAgregarProducto"   location="pages/ventas/agregar/VentaAgregarProducto.page" url="ventas/agregar/producto"/>
 
 	<page name="MovimientosCaja"   location="pages/cajas/MovimientosCaja.page" url="cajas/movimientos"/>
+	<page name="MovimientosTransferencias"   location="pages/cajas/MovimientosTransferencias.page" url="cajas/transferencias"/>
 	<page name="MovimientosCajaTarjeta"   location="pages/cajas/MovimientosCajaTarjeta.page" url="cajas/tarjetas/movimientos"/>
 	<page name="MovimientosCajaCtaCte"   location="pages/cajas/MovimientosCajaCtaCte.page" url="cajas/ctasctes/movimientos"/>
 	<page name="MovimientosVenta"   location="pages/ventas/MovimientosVenta.page" url="ventas/movimientos"/>
@@ -304,6 +305,7 @@
 	<action name="ConsultarVendedorMayoristaJson" class="Drink\UI\actions\ventas\ConsultarVendedorMayoristaJson" url="ventas/consultar/mayoristaJson"/>
 	<action name="BorrarDetalleVentaJson" class="Drink\UI\actions\ventas\BorrarDetalleVentaJson" url="ventas/borrar/detalleJson"/>
 	<action name="CobrarVentaEfectivo" class="Drink\UI\actions\ventas\CobrarVentaEfectivo" url="ventas/cobrar/efectivo"/>
+	<action name="CobrarVentaTransferencia" class="Drink\UI\actions\ventas\CobrarVentaTransferencia" url="ventas/cobrar/transferencia"/>
 	<action name="CobrarVentaCtaCte" class="Drink\UI\actions\ventas\CobrarVentaCtaCte" url="ventas/cobrar/ctacte"/>
 	<action name="AnularVenta" class="Drink\UI\actions\ventas\AnularVenta" url="ventas/anular"/>
 	<action name="CobrarVentaTarjeta" class="Drink\UI\actions\ventas\CobrarVentaTarjeta" url="ventas/cobrar/tarjeta"/>

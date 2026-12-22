@@ -5,6 +5,9 @@ function pagar(tipo){
     case 'efectivo':
     	window.location.href='{linkCobrarEfectivo}&monto='+$( "#monto" ).val()+'&montoActualizado='+$( "#montoActualizado" ).val();
         break;
+    case 'transferencia':
+    	window.location.href='{linkCobrarTransferencia}&monto='+$( "#monto" ).val()+'&montoActualizado='+$( "#montoActualizado" ).val();
+        break;
     case 'ctacte':
     	window.location.href='{linkCobrarCtaCte}&monto='+$( "#monto" ).val()+'&montoActualizado='+$( "#montoActualizado" ).val();
         break;
@@ -65,31 +68,38 @@ function pagar(tipo){
 		<legend>{forma_pago_legend}</legend>
 		
 		<!-- BEGIN:forma_pago_caja -->
-		<button class="shortcut" onclick="javascript: pagar('efectivo')">
+		<button class="shortcut" onclick="pagar('efectivo')">
 				<img src="{WEB_PATH}/css/images/caja_48.png" />
 				{lbl_efectivo}
 		</button>
 		<!-- END:forma_pago_caja -->
 		
+		<!-- BEGIN:forma_pago_transferencia -->
+		<button class="shortcut" onclick="pagar('transferencia')">
+				<img src="{WEB_PATH}/css/images/bancos_32.png" />
+				{lbl_transferencia}
+		</button>
+		<!-- END:forma_pago_transferencia -->
+		
 		<!-- BEGIN:forma_pago_tarjeta -->
-		<button class="shortcut" onclick="javascript: pagar('tarjeta');">
+		<button class="shortcut" onclick="pagar('tarjeta');">
 				<img src="{WEB_PATH}/css/images/tarjeta_48.png" />
 				{lbl_tarjeta}
 		</button>
 		<!-- END:forma_pago_tarjeta -->
 		
 		<!-- BEGIN: forma_pago_ctacte -->
-		<button class="shortcut" onclick="javascript: pagar('ctacte')">
+		<button class="shortcut" onclick="pagar('ctacte')">
 				<img src="{WEB_PATH}/css/images/ctacte_48.png" />
 				{lbl_ctacte}
 		</button>
 		<!-- END: forma_pago_ctacte -->
 		
-		<button class="shortcut" onclick="javascript: window.location.href='{linkAnular}'">
+		<button class="shortcut" onclick="window.location.href='{linkAnular}'">
 				<img src="{WEB_PATH}/css/images/anular_32.png" />
 				{lbl_anular}
 		</button>
-		<button class="shortcut" onclick="javascript: window.location.href='{linkPendiente}'">
+		<button class="shortcut" onclick="window.location.href='{linkPendiente}'">
 				<img src="{WEB_PATH}/css/images/pagoPendiente_32.png" />
 				{lbl_pendiente}
 		</button>

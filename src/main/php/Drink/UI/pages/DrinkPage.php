@@ -383,6 +383,12 @@ abstract class DrinkPage extends RastyPage{
 
 	}
 
+	public function getLinkActionCobrarVentaTransferencia(Venta $venta){
+
+		return LinkBuilder::getActionUrl( "CobrarVentaTransferencia", array("ventaOid"=>$venta->getOid())) ;
+
+	}
+
 	public function getLinkActionCobrarVentaCtaCte(Venta $venta){
 
 		return LinkBuilder::getActionUrl( "CobrarVentaCtaCte", array("ventaOid"=>$venta->getOid())) ;
@@ -404,6 +410,12 @@ abstract class DrinkPage extends RastyPage{
 	public function getLinkActionAnularVenta(Venta $venta){
 
 		return LinkBuilder::getActionUrl( "AnularVenta", array("ventaOid"=>$venta->getOid())) ;
+
+	}
+
+	public function getLinkMovimientosTransferencias(){
+
+		return LinkBuilder::getPageUrl( "MovimientosTransferencias") ;
 
 	}
 

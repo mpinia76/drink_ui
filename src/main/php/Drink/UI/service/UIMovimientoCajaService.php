@@ -1,10 +1,12 @@
 <?php
 namespace Drink\UI\service;
 
+use Datetime;
 use Drink\UI\components\filter\model\UIMovimientoCajaCriteria;
 use Drink\UI\components\filter\model\UITarjetaCriteria;
 use Drink\UI\components\filter\model\UICuentaCorrienteCriteria;
 
+use Exception;
 use Rasty\components\RastyPage;
 use Rasty\utils\XTemplate;
 use Rasty\i18n\Locale;
@@ -54,7 +56,7 @@ class UIMovimientoCajaService  implements IEntityGridService{
 			$movimientos = $service->getList( $criteria );
 	
 			return $movimientos;
-		} catch (\Exception $e) {
+		} catch (Exception $e) {
 			
 			throw new RastyException($e->getMessage());
 			
@@ -69,7 +71,7 @@ class UIMovimientoCajaService  implements IEntityGridService{
 		
 			return $service->get( $oid );
 
-		} catch (\Exception $e) {
+		} catch (Exception $e) {
 			
 			throw new RastyException($e->getMessage());
 			
@@ -90,7 +92,7 @@ class UIMovimientoCajaService  implements IEntityGridService{
 			
 			return $movimientos;
 			
-		} catch (\Exception $e) {
+		} catch (Exception $e) {
 			
 			throw new RastyException($e->getMessage());
 			
@@ -102,7 +104,25 @@ class UIMovimientoCajaService  implements IEntityGridService{
 		return $this->getList($uiCriteria);
 	}
 	
-	public function getTotalesDia( \Datetime $fecha ){
+	/**
+	 * total del día cobrado por transferencia (cuenta Transferencias).
+	 */
+	public function getTotalesTransferenciasDia( Datetime $fecha ){
+
+		try {
+
+			$service = ServiceFactory::getMovimientoCajaService();
+
+			return $service->getTotales(DrinkUtils::getCuentaTransferencias(), $fecha );
+
+		} catch (Exception $e) {
+
+			throw new RastyException( $e->getMessage() );
+
+		}
+	}
+
+	public function getTotalesDia( Datetime $fecha ){
 		
 		try {
 			
@@ -110,7 +130,7 @@ class UIMovimientoCajaService  implements IEntityGridService{
 			
 			return $service->getTotales(DrinkUtils::getCuentaUnica(), $fecha );
 
-		} catch (\Exception $e) {
+		} catch (Exception $e) {
 			
 			throw new RastyException( $e->getMessage() );
 			
@@ -118,19 +138,19 @@ class UIMovimientoCajaService  implements IEntityGridService{
 				
 	}
 	
-	public function getTotalesTarjetasDia( \Datetime $fecha ){
+	public function getTotalesTarjetasDia( Datetime $fecha ){
 		
 		try {
 			$tarjetas = UIServiceFactory::getUITarjetaService()->getList( new UITarjetaCriteria() );
 			$arrayTarjetas = array();
 			foreach ($tarjetas as $tarjeta) {
-				$arrayTarjetas[] = $tarjeta->getOid();;
-			}
+				$arrayTarjetas[] = $tarjeta->getOid();
+            }
 			$service = ServiceFactory::getMovimientoCajaService();
 			
 			return $service->getTotalesTarjetas($arrayTarjetas, $fecha );
 
-		} catch (\Exception $e) {
+		} catch (Exception $e) {
 			
 			throw new RastyException( $e->getMessage() );
 			
@@ -138,19 +158,19 @@ class UIMovimientoCajaService  implements IEntityGridService{
 				
 	}
 	
-	public function getTotalesCtasCtesDia( \Datetime $fecha ){
+	public function getTotalesCtasCtesDia( Datetime $fecha ){
 		
 		try {
 			$ctasctes = UIServiceFactory::getUICuentaCorrienteService()->getList( new UICuentaCorrienteCriteria() );
 			$arrayCtasctes = array();
 			foreach ($ctasctes as $ctacte) {
-				$arrayCtasctes[] = $ctacte->getOid();;
-			}
+				$arrayCtasctes[] = $ctacte->getOid();
+            }
 			$service = ServiceFactory::getMovimientoCajaService();
 			
 			return $service->getTotalesTarjetas($arrayCtasctes, $fecha );
 
-		} catch (\Exception $e) {
+		} catch (Exception $e) {
 			
 			throw new RastyException( $e->getMessage() );
 			
@@ -159,19 +179,19 @@ class UIMovimientoCajaService  implements IEntityGridService{
 	}
 	
 	
-	public function getTotalesCtasCtes( \Datetime $fecha ){
+	public function getTotalesCtasCtes( Datetime $fecha ){
 		
 		try {
 			$ctasctes = UIServiceFactory::getUICuentaCorrienteService()->getList( new UICuentaCorrienteCriteria() );
 			$arrayCtasctes = array();
 			foreach ($ctasctes as $ctacte) {
-				$arrayCtasctes[] = $ctacte->getOid();;
-			}
+				$arrayCtasctes[] = $ctacte->getOid();
+            }
 			$service = ServiceFactory::getMovimientoCajaService();
 			
 			return $service->getTotalesTarjetas($arrayCtasctes, $fecha );
 
-		} catch (\Exception $e) {
+		} catch (Exception $e) {
 			
 			throw new RastyException( $e->getMessage() );
 			
@@ -185,13 +205,13 @@ class UIMovimientoCajaService  implements IEntityGridService{
 			$ctasctes = UIServiceFactory::getUICuentaCorrienteService()->getList( new UICuentaCorrienteCriteria() );
 			$arrayCtasctes = array();
 			foreach ($ctasctes as $ctacte) {
-				$arrayCtasctes[] = $ctacte->getOid();;
-			}
+				$arrayCtasctes[] = $ctacte->getOid();
+            }
 			$service = ServiceFactory::getMovimientoCajaService();
 			
 			return $service->getTotalesCuentas($arrayCtasctes, $criteria->getFechaDesde(), $criteria->getFechaHasta() );
 
-		} catch (\Exception $e) {
+		} catch (Exception $e) {
 			
 			throw new RastyException( $e->getMessage() );
 			
@@ -207,13 +227,13 @@ class UIMovimientoCajaService  implements IEntityGridService{
 			$tarjetas = UIServiceFactory::getUITarjetaService()->getList( new UITarjetaCriteria() );
 			$arrayTarjetas = array();
 			foreach ($tarjetas as $tarjeta) {
-				$arrayTarjetas[] = $tarjeta->getOid();;
-			}
+				$arrayTarjetas[] = $tarjeta->getOid();
+            }
 			$service = ServiceFactory::getMovimientoCajaService();
 			
 			return $service->getTotalesCuentas($arrayTarjetas, $criteria->getFechaDesde(), $criteria->getFechaHasta() );
 
-		} catch (\Exception $e) {
+		} catch (Exception $e) {
 			
 			throw new RastyException( $e->getMessage() );
 			
