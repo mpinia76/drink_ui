@@ -54,7 +54,16 @@
 
         <div class="tile-group double">
 
-            <div class="tile-group-title">{menu_ventas}/{menu_gastos}</div>
+            <div class="tile-group-title">{menu_ventas}/{menu_gastos}</div>
+
+            <a class="tile double {jornadaCaja_css}" href="{linkJornadaCaja}" title="{jornadaCaja_detalle}">
+                <div class="tile-content icon">
+                    <span class="icon-ventas"></span>
+                </div>
+                <div class="brand">
+                    <div class="label">{jornadaCaja_label}</div>
+                </div>
+            </a><!-- end tile jornada caja-->
 
 
 
@@ -74,14 +83,6 @@
                     <div class="label">{menu_ventas_agregar}</div>
                 </div>
             </a>
-            <a class="tile {jornadaCaja_css}" href="{linkJornadaCaja}" title="{jornadaCaja_detalle}">
-                <div class="tile-content icon">
-                    <span class="icon-ventas"></span>
-                </div>
-                <div class="brand">
-                    <div class="label">{jornadaCaja_label}</div>
-                </div>
-            </a><!-- end tile jornada caja-->
             <a class="tile bg-amber" href="{linkPresupuestos}">
                 <div class="tile-content icon">
                     <span class="icon-pedidos"></span>
