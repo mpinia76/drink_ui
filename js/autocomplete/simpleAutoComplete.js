@@ -165,6 +165,29 @@
 					$('div.' + classAC).remove();
 				}
 			});
+
+			// --- celulares (dic 2026) ---
+			// La búsqueda se dispara sólo con Enter (kc 13). En el teclado del celular
+			// la "flechita" suele ser "Siguiente": pasa al campo de al lado sin mandar
+			// Enter, y no se buscaba nada.
+			// 1) Pedimos al teclado la tecla "buscar" (que sí manda Enter).
+			thisElement.attr("enterkeyhint", "search");
+			// 2) En pantallas táctiles, si el texto cambió y se salió del campo
+			//    (p.ej. con "Siguiente"), buscamos igual simulando el Enter.
+			if ( ('ontouchstart' in window) || (navigator.maxTouchPoints > 0) )
+			{
+				thisElement.on('change', function()
+				{
+					if ( $.trim( thisElement.val() ) !== '' && $('div.' + classAC).length === 0 )
+					{
+						var enter = $.Event('keyup');
+						enter.keyCode = 13;
+						enter.which = 13;
+						enter.charCode = 0;
+						thisElement.trigger( enter );
+					}
+				});
+			}
 		}
 	});
 })(jQuery);

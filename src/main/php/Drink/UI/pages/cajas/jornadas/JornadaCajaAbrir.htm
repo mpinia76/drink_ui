@@ -28,11 +28,12 @@
 	<fieldset class="jornada_caja">
 		<legend>{legend}</legend>
 
-		<form id="form_abrir_caja" action="{action}" method="post">
+		<form id="form_abrir_caja" action="{action}" method="post" onsubmit="return jornadaCajaValidarInicial();">
 
 			<label for="montoInicial">{lbl_montoInicial} *</label>
-			<input type="text" id="montoInicial" name="montoInicial" value="{montoInicial}" autocomplete="off" autofocus />
+			<input type="text" id="montoInicial" name="montoInicial" value="{montoInicial}" autocomplete="off" autofocus oninput="jornadaCajaVistaInicial();" />
 			<div class="jornada_ayuda">{ayuda_montoInicial}</div>
+			<div class="jornada_ayuda">Se va a cargar: <b id="montoInicialVista">-</b></div>
 
 			<label for="observaciones">{lbl_observaciones}</label>
 			<input type="text" id="observaciones" name="observaciones" value="" maxlength="255" />
@@ -43,6 +44,38 @@
 			</div>
 		</form>
 	</fieldset>
+
+	<script type="text/javascript">
+	var jornadaCajaUltimoCierre = {ultimoCierre_js};
+	function jornadaCajaParse(v){
+		v = (v || '').replace(/\$/g,'').replace(/\s/g,'');
+		if( v === '' ) return null;
+		if( v.indexOf(',') >= 0 ){ v = v.replace(/\./g,'').replace(',', '.'); }
+		else if( /^\d\d?\d?(\.\d\d\d)+$/.test(v) ){ v = v.replace(/\./g,''); }
+		var n = parseFloat(v);
+		return isNaN(n) ? null : n;
+	}
+	function jornadaCajaFormato(n){
+		return '$' + n.toLocaleString('es-AR', {minimumFractionDigits:2, maximumFractionDigits:2});
+	}
+	function jornadaCajaVistaInicial(){
+		var n = jornadaCajaParse( document.getElementById('montoInicial').value );
+		document.getElementById('montoInicialVista').innerHTML = (n === null) ? '-' : jornadaCajaFormato(n);
+	}
+	function jornadaCajaValidarInicial(){
+		var n = jornadaCajaParse( document.getElementById('montoInicial').value );
+		if( n === null ) return true;
+		var sospechoso = (jornadaCajaUltimoCierre >= 10000 && n < jornadaCajaUltimoCierre * 0.1)
+			|| (n > 0 && n < 1000);
+		if( sospechoso ){
+			return confirm('Ojo: vas a abrir la caja con ' + jornadaCajaFormato(n)
+				+ (jornadaCajaUltimoCierre > 0 ? ' y el ultimo cierre conto ' + jornadaCajaFormato(jornadaCajaUltimoCierre) : '')
+				+ '.\nSi querias poner miles, escribilo sin coma (ej: 173470).\n\nAbrir igual?');
+		}
+		return true;
+	}
+	jornadaCajaVistaInicial();
+	</script>
 	<!-- END: form_abrir -->
 
 	<!-- BEGIN: msg_error -->
