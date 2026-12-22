@@ -4,7 +4,7 @@
 		<layout class="LoggerLayoutPattern">
 			<param name="conversionPattern" value="%date %-5level %msg%n " />
 		</layout>
-		<param name="file" value="E:/Documents/Mis Webs/drink_ui/logs/file-debug.log" />
+		<param name="file" value="D:/Documents/Mis Webs/drink_ui/logs/file-debug.log" />
 		<param name="maxFileSize" value="1MB" />
         <param name="maxBackupIndex" value="5" />
 	</appender>
