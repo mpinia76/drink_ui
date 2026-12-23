@@ -67,7 +67,6 @@ class ResumenCajaDia extends DrinkPage{
 		$desde = $this->parseFecha( $this->getDesde() );
 		if( $desde == null ){
 			$desde = clone $hasta;
-			$desde->modify("-6 days");
 		}
 		if( $desde > $hasta ){
 			$aux = $desde; $desde = $hasta; $hasta = $aux;
