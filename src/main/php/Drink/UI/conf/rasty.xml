@@ -76,6 +76,7 @@
 
 	<page name="MovimientosCaja"   location="pages/cajas/MovimientosCaja.page" url="cajas/movimientos"/>
 	<page name="MovimientosTransferencias"   location="pages/cajas/MovimientosTransferencias.page" url="cajas/transferencias"/>
+	<page name="ResumenCajaDia"   location="pages/cajas/ResumenCajaDia.page" url="cajas/resumen"/>
 	<page name="MovimientosCajaTarjeta"   location="pages/cajas/MovimientosCajaTarjeta.page" url="cajas/tarjetas/movimientos"/>
 	<page name="MovimientosCajaCtaCte"   location="pages/cajas/MovimientosCajaCtaCte.page" url="cajas/ctasctes/movimientos"/>
 	<page name="MovimientosVenta"   location="pages/ventas/MovimientosVenta.page" url="ventas/movimientos"/>

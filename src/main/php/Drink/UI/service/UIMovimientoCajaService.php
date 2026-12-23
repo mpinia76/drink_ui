@@ -2,6 +2,7 @@
 namespace Drink\UI\service;
 
 use Datetime;
+use Drink\Core\criteria\MovimientoCajaCriteria;
 use Drink\UI\components\filter\model\UIMovimientoCajaCriteria;
 use Drink\UI\components\filter\model\UITarjetaCriteria;
 use Drink\UI\components\filter\model\UICuentaCorrienteCriteria;
@@ -107,6 +108,69 @@ class UIMovimientoCajaService  implements IEntityGridService{
 	/**
 	 * total del día cobrado por transferencia (cuenta Transferencias).
 	 */
+	/**
+	 * movimientos de la caja (efectivo) entre dos días, ambos incluidos,
+	 * ordenados por fecha y hora.
+	 */
+	public function getMovimientosCajaRango( Datetime $desde, Datetime $hasta ){
+
+		try {
+
+			$inicio = new Datetime( $desde->format("Y-m-d") . " 00:00:00" );
+			$fin = new Datetime( $hasta->format("Y-m-d") . " 00:00:00" );
+			$fin->modify("+1 day");
+
+			$criteria = new MovimientoCajaCriteria();
+			$criteria->setCuenta( DrinkUtils::getCuentaUnica() );
+			$criteria->setFechaDesde( $inicio );
+			//el DAO compara "fecha <= 'Y-m-d'": le pasamos el día siguiente y
+			//filtramos acá para no perder las horas del último día.
+			$criteria->setFechaHasta( $fin );
+			$criteria->addOrder("fecha", "ASC");
+
+			$movimientos = ServiceFactory::getMovimientoCajaService()->getList( $criteria );
+
+			$result = array();
+			foreach ($movimientos as $movimiento) {
+				$fecha = $movimiento->getFecha();
+				if( $fecha >= $inicio && $fecha < $fin )
+					$result[] = $movimiento;
+			}
+			return $result;
+
+		} catch (Exception $e) {
+
+			throw new RastyException( $e->getMessage() );
+		}
+	}
+
+	/**
+	 * resumen por día de la caja (efectivo): array( "Y-m-d" => array(
+	 *   "fecha" => Datetime, "ingresos", "egresos", "neto", "cantidad" ) ),
+	 * del día más nuevo al más viejo. Sólo días con movimientos.
+	 */
+	public function getResumenCajaPorDia( Datetime $desde, Datetime $hasta ){
+
+		$dias = array();
+
+		foreach ( $this->getMovimientosCajaRango($desde, $hasta) as $movimiento ) {
+
+			$key = $movimiento->getFecha()->format("Y-m-d");
+			if( !array_key_exists($key, $dias) ){
+				$dias[$key] = array( "fecha" => new Datetime($key), "ingresos" => 0, "egresos" => 0, "neto" => 0, "cantidad" => 0 );
+			}
+			$haber = floatval( $movimiento->getHaber() );
+			$debe = floatval( $movimiento->getDebe() );
+			$dias[$key]["ingresos"] += $haber;
+			$dias[$key]["egresos"] += $debe;
+			$dias[$key]["neto"] += $haber - $debe;
+			$dias[$key]["cantidad"]++;
+		}
+
+		krsort( $dias );
+		return $dias;
+	}
+
 	public function getTotalesTransferenciasDia( Datetime $fecha ){
 
 		try {

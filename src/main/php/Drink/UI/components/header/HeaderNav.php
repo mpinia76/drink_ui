@@ -390,6 +390,12 @@ class HeaderNav extends RastyComponent{
 		$menuOption->setPageName( "MovimientosTransferencias");
 		$menuGroup->addMenuOption( $menuOption );
 
+		$menuOption = new MenuOption();
+		$menuOption->setLabel( $this->localize( "menu.resumen_caja") );
+		$menuOption->setIconClass("icon-movimientos");
+		$menuOption->setPageName( "ResumenCajaDia");
+		$menuGroup->addMenuOption( $menuOption );
+
 		/*$menuOption = new MenuOption();
 		$menuOption->setLabel( $this->localize( "menu.movimientos_cuentaSocio") );
 		$menuOption->setPageName( "MovimientosCuentaSocio" );

@@ -37,7 +37,7 @@ class PagarGasto extends Action{
 		$gastoOid = RastyUtils::getParamGET("gastoOid");
 		$cuentaOid = RastyUtils::getParamGET("cuentaOid");
 		
-		$backTo = DrinkUIUtils::isAdminLogged()?"AdminHome":"CajaHome";
+		$backTo = DrinkUIUtils::isAdminLogged()?"AdminHome":"VentasHome";
 		
 		$forward->addParam( "gastoOid", $gastoOid );
 		try {

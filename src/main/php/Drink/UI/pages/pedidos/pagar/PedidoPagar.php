@@ -8,6 +8,7 @@ use Drink\UI\utils\DrinkUIUtils;
 
 use Drink\UI\pages\DrinkPage;
 
+use Exception;
 use Rasty\utils\XTemplate;
 use Drink\Core\model\Pedido;
 use Rasty\Menu\menu\model\MenuGroup;
@@ -89,6 +90,14 @@ class PedidoPagar extends DrinkPage{
 		}*/
 		$xtpl->assign( "linkPagarEfectivo", $this->getLinkActionPagarPedido($this->getPedido(), DrinkUtils::getCuentaUnica(), $this->getBackTo()) );
 		$xtpl->parse("main.forma_pago_caja");	
+		//transferencia: sale de la cuenta Transferencias, no de la caja.
+		try{
+			$xtpl->assign( "lbl_transferencia", $this->localize( "forma.pago.transferencia") );
+			$xtpl->assign( "linkPagarTransferencia", $this->getLinkActionPagarPedido($this->getPedido(), DrinkUtils::getCuentaTransferencias(), $this->getBackTo()) );
+			$xtpl->parse("main.forma_pago_transferencia");
+		}catch(Exception $e){
+			//si no se pudo obtener la cuenta, se muestra sólo efectivo.
+		}
 		
 		$xtpl->assign( "linkAnular", $this->getLinkPedidoAnular($this->getPedido()) );
 		

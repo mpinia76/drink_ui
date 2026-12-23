@@ -1,0 +1,9 @@
+<rasty specificationClass="Drink\UI\pages\cajas\ResumenCajaDia" templateLocation="pages/cajas/ResumenCajaDia.htm">
+
+	<param name="layoutType" value="str:DrinkMetroLayout" />
+
+	<param name="desde" value="get:desde" />
+	<param name="hasta" value="get:hasta" />
+	<param name="dia" value="get:dia" />
+
+</rasty>

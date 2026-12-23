@@ -80,11 +80,18 @@
 		<legend>{forma_pago_legend}</legend>
 		
 		<!-- BEGIN:forma_pago_caja -->
-		<button class="shortcut" onclick="javascript: window.location.href='{linkPagarEfectivo}'">
+		<button class="shortcut" onclick="window.location.href='{linkPagarEfectivo}'">
 				<img src="{WEB_PATH}/css/images/caja_48.png" />
 				{lbl_efectivo}
 		</button>
 		<!-- END:forma_pago_caja -->
+		
+		<!-- BEGIN:forma_pago_transferencia -->
+		<button class="shortcut" onclick="window.location.href='{linkPagarTransferencia}'">
+				<img src="{WEB_PATH}/css/images/bancos_32.png" />
+				{lbl_transferencia}
+		</button>
+		<!-- END:forma_pago_transferencia -->
 		
 		<!-- BEGIN:forma_pago_cajaChica -->
 		<!--<button class="shortcut" onclick="javascript: window.location.href='{linkPagarCajaChica}'">
@@ -100,11 +107,11 @@
 		</button> -->
 		<!-- END:forma_pago_bapro -->
 		
-		<button class="shortcut" onclick="javascript: window.location.href='{linkAnular}'">
+		<button class="shortcut" onclick="window.location.href='{linkAnular}'">
 				<img src="{WEB_PATH}/css/images/anular_32.png" />
 				{lbl_anular}
 		</button>
-		<button class="shortcut" onclick="javascript: window.location.href='{linkPendiente}'">
+		<button class="shortcut" onclick="window.location.href='{linkPendiente}'">
 				<img src="{WEB_PATH}/css/images/pagoPendiente_32.png" />
 				{lbl_pendiente}
 		</button>
