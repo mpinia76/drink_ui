@@ -12,6 +12,11 @@
     text-align: right;
     padding: 5px;
 }
+.monto-tile{
+	white-space: nowrap;
+	display: block;
+	padding-right: 6px;
+}
 </style>
 <div class="tile-area tile-area-mj">
 
@@ -61,7 +66,7 @@
 					</div>
                 </div>
                 <div class="brand bg-green fg-white" style="text-align: right;">
-					<span class="text" style="font-size:16pt;">
+					<span class="text monto-tile" style="font-size:12pt;">
 						{saldo_caja}
 					</span>
 				</div>
@@ -73,7 +78,7 @@
 					</div>
                 </div>
                 <div class="brand bg-green fg-white" style="text-align: right;">
-					<span class="text" style="font-size:16pt;">
+					<span class="text monto-tile" style="font-size:12pt;">
 						{saldo_pedidos}
 					</span>
 				</div>
@@ -81,11 +86,11 @@
            <a class="tile bg-cyan" href="{linkMovimientosTransferencias}">
                 <div class="tile-content">
                 	<div class="padding10">
-					<h1 class="fg-white ntm">Transferencias</h1>
+					<h1 class="fg-white ntm" style="font-size:20px;">Transferencias</h1>
 					</div>
                 </div>
                 <div class="brand bg-green fg-white" style="text-align: right;">
-					<span class="text" style="font-size:16pt;">
+					<span class="text monto-tile" style="font-size:12pt;">
 						{saldo_transferencias}
 					</span>
 				</div>
@@ -97,7 +102,7 @@
 					</div>
                 </div>
                 <div class="brand bg-green fg-white" style="text-align: right;">
-					<span class="text" style="font-size:16pt;">
+					<span class="text monto-tile" style="font-size:12pt;">
 						{saldo_cajaCtaCte}
 					</span>
 				</div>
@@ -111,7 +116,7 @@
 					</div>
                 </div>
                 <div class="brand bg-green fg-white" style="text-align: right;">
-					<span class="text" style="font-size:16pt;">
+					<span class="text monto-tile" style="font-size:12pt;">
 						{saldo_gastos}
 					</span>
 				</div>
@@ -125,7 +130,7 @@
 					</div>
                 </div>
                 <div class="brand bg-green fg-white" style="text-align: right;">
-					<span class="text" style="font-size:14pt;">
+					<span class="text monto-tile" style="font-size:12pt;">
 
 						B:{saldo_ventas} N:{saldo_ganancias}
 					</span>
@@ -139,4 +144,13 @@
 
 
     </div>
+<script type="text/javascript">
+// recuadros con monto negativo: fondo rojo (el verde con letra roja no se leía).
+$(function(){
+	$('.monto-tile').each(function(){
+		if( $.trim( $(this).text() ).charAt(0) === '-' )
+			$(this).closest('.brand').removeClass('bg-green').addClass('bg-red');
+	});
+});
+</script>
 <!-- END: main-->

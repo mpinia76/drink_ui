@@ -119,26 +119,36 @@ class AdminMovimientos extends DrinkPage{
 
 
 
+	/**
+	 * monto para los recuadros: sin centavos, signo adelante, sin HTML
+	 * (el recuadro se pinta de rojo por JS si es negativo).
+	 */
+	private function formatMontoTile( $monto ){
+		$monto = round( floatval($monto) );
+		$texto = "$" . number_format( abs($monto), 0, ",", "." );
+		return ( $monto < 0 ) ? "-" . $texto : $texto;
+	}
+
 	public function parseSaldos(XTemplate $xtpl){
 
 
 
 
-			$xtpl->assign("saldo_caja", DrinkUIUtils::formatMontoToView( UIServiceFactory::getUIMovimientoCajaService()->getTotalesDia(new Datetime())) );
-			$xtpl->assign("saldo_ventas", DrinkUIUtils::formatMontoToView( UIServiceFactory::getUIMovimientoVentaService()->getTotalesDia(new Datetime())) );
+			$xtpl->assign("saldo_caja", $this->formatMontoTile( UIServiceFactory::getUIMovimientoCajaService()->getTotalesDia(new Datetime())) );
+			$xtpl->assign("saldo_ventas", $this->formatMontoTile( UIServiceFactory::getUIMovimientoVentaService()->getTotalesDia(new Datetime())) );
 
 			$criteria = new UIVentaCriteria();
 			$criteria->setFecha(new Datetime());
-			$xtpl->assign("saldo_ganancias", DrinkUIUtils::formatMontoToView( UIServiceFactory::getUIVentaService()->getGanancias($criteria)) );
+			$xtpl->assign("saldo_ganancias", $this->formatMontoTile( UIServiceFactory::getUIVentaService()->getGanancias($criteria)) );
 
 
-			$xtpl->assign("saldo_gastos", DrinkUIUtils::formatMontoToView( UIServiceFactory::getUIMovimientoGastoService()->getTotalesDia(new Datetime())) );
-			$xtpl->assign("saldo_pedidos", DrinkUIUtils::formatMontoToView( UIServiceFactory::getUIMovimientoPedidoService()->getTotalesDia(new Datetime())) );
-			$xtpl->assign("saldo_cajaTarjeta", DrinkUIUtils::formatMontoToView( UIServiceFactory::getUIMovimientoCajaService()->getTotalesTarjetasDia(new Datetime())) );
-			$xtpl->assign("saldo_cajaCtaCte", DrinkUIUtils::formatMontoToView( UIServiceFactory::getUIMovimientoCajaService()->getTotalesCtasCtesDia(new Datetime())) );
+			$xtpl->assign("saldo_gastos", $this->formatMontoTile( UIServiceFactory::getUIMovimientoGastoService()->getTotalesDia(new Datetime())) );
+			$xtpl->assign("saldo_pedidos", $this->formatMontoTile( UIServiceFactory::getUIMovimientoPedidoService()->getTotalesDia(new Datetime())) );
+			$xtpl->assign("saldo_cajaTarjeta", $this->formatMontoTile( UIServiceFactory::getUIMovimientoCajaService()->getTotalesTarjetasDia(new Datetime())) );
+			$xtpl->assign("saldo_cajaCtaCte", $this->formatMontoTile( UIServiceFactory::getUIMovimientoCajaService()->getTotalesCtasCtesDia(new Datetime())) );
 
 			$xtpl->assign("menu_transferencias", $this->localize("menu.movimientos_transferencias") );
-			$xtpl->assign("saldo_transferencias", DrinkUIUtils::formatMontoToView( UIServiceFactory::getUIMovimientoCajaService()->getTotalesTransferenciasDia(new Datetime())) );
+			$xtpl->assign("saldo_transferencias", $this->formatMontoTile( UIServiceFactory::getUIMovimientoCajaService()->getTotalesTransferenciasDia(new Datetime())) );
 			$xtpl->assign("linkMovimientosTransferencias", $this->getLinkMovimientosTransferencias());
 			$xtpl->assign("linkMovimientosCaja", $this->getLinkMovimientosCaja());
 			$xtpl->assign("linkMovimientosCajaTarjeta", $this->getLinkMovimientosCajaTarjeta());
