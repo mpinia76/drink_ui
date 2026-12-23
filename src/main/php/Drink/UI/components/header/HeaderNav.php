@@ -2,6 +2,7 @@
 
 namespace Drink\UI\components\header;
 
+use Drink\UI\service\UIServiceFactory;
 use Drink\UI\utils\DrinkUIUtils;
 
 use Rasty\components\RastyComponent;
@@ -12,6 +13,7 @@ use Rasty\Menu\menu\model\MenuGroup;
 use Rasty\Menu\menu\model\MenuOption;
 use Rasty\Menu\menu\model\MenuActionOption;
 use Rasty\Menu\menu\model\SubmenuOption;
+use Throwable;
 
 class HeaderNav extends RastyComponent{
 
@@ -378,22 +380,48 @@ class HeaderNav extends RastyComponent{
 		$menuGroup->addMenuOption( $menuOption );*/
 
 
+		//caja del día: abre o cierra según haya una caja abierta.
+		$paginaCaja = "JornadaCajaAbrir";
+		try{
+			if( UIServiceFactory::getUIJornadaCajaService()->getJornadaAbierta() != null )
+				$paginaCaja = "JornadaCajaCerrar";
+		}catch(Throwable $e){
+			//si falla la consulta, se ofrece abrir (la pantalla avisa si ya está abierta).
+		}
 		$menuOption = new MenuOption();
-		$menuOption->setLabel( $this->localize( "menu.movimientos_caja") );
-		$menuOption->setIconClass("icon-movimientos");
-		$menuOption->setPageName( "AdminMovimientos");
+		$menuOption->setLabel( $this->localize( "menu.caja_dia") );
+		$menuOption->setIconClass("icon-ventas");
+		$menuOption->setPageName( $paginaCaja );
 		$menuGroup->addMenuOption( $menuOption );
 
 		$menuOption = new MenuOption();
-		$menuOption->setLabel( $this->localize( "menu.movimientos_transferencias") );
+		$menuOption->setLabel( $this->localize( "menu.historial_cajas") );
 		$menuOption->setIconClass("icon-movimientos");
-		$menuOption->setPageName( "MovimientosTransferencias");
+		$menuOption->setPageName( "JornadasCaja" );
 		$menuGroup->addMenuOption( $menuOption );
 
 		$menuOption = new MenuOption();
 		$menuOption->setLabel( $this->localize( "menu.resumen_caja") );
 		$menuOption->setIconClass("icon-movimientos");
-		$menuOption->setPageName( "ResumenCajaDia");
+		$menuOption->setPageName( "ResumenCajaDia" );
+		$menuGroup->addMenuOption( $menuOption );
+
+		$menuOption = new MenuOption();
+		$menuOption->setLabel( $this->localize( "menu.movimientos_caja_efectivo") );
+		$menuOption->setIconClass("icon-movimientos");
+		$menuOption->setPageName( "MovimientosCaja" );
+		$menuGroup->addMenuOption( $menuOption );
+
+		$menuOption = new MenuOption();
+		$menuOption->setLabel( $this->localize( "menu.movimientos_transferencias") );
+		$menuOption->setIconClass("icon-movimientos");
+		$menuOption->setPageName( "MovimientosTransferencias" );
+		$menuGroup->addMenuOption( $menuOption );
+
+		$menuOption = new MenuOption();
+		$menuOption->setLabel( $this->localize( "menu.panel_cuentas") );
+		$menuOption->setIconClass("icon-movimientos");
+		$menuOption->setPageName( "AdminMovimientos" );
 		$menuGroup->addMenuOption( $menuOption );
 
 		/*$menuOption = new MenuOption();
