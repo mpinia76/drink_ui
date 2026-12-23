@@ -87,7 +87,8 @@ class ResumenCajaDia extends DrinkPage{
 		$xtpl->assign( "lbl_hasta", $this->localize("criteria.fechaHasta") );
 		$xtpl->assign( "lbl_ver", $this->localize("resumenCaja.ver") );
 		$xtpl->assign( "lbl_fecha", $this->localize("jornadaCaja.fecha") );
-		$xtpl->assign( "lbl_movimientos", $this->localize("resumenCaja.movimientos") );
+		foreach ( array("ventas","cobros","gastos","pedidos","otros") as $g )
+			$xtpl->assign( "lbl_" . $g, $this->localize("resumenCaja.grupo." . $g) );
 		$xtpl->assign( "lbl_ingresos", $this->localize("jornadaCaja.ingresos") );
 		$xtpl->assign( "lbl_egresos", $this->localize("jornadaCaja.egresos") );
 		$xtpl->assign( "lbl_neto", $this->localize("resumenCaja.neto") );
@@ -103,7 +104,9 @@ class ResumenCajaDia extends DrinkPage{
 			$dias = $service->getResumenCajaPorDia( $desde, $hasta );
 			$diaSeleccionado = $this->parseFecha( $this->getDia() );
 
+			$grupos = array("ventas","cobros","gastos","pedidos","otros");
 			$total = array("ingresos"=>0, "egresos"=>0, "neto"=>0, "cantidad"=>0);
+			$totalGrupos = array_fill_keys( $grupos, 0 );
 
 			foreach ($dias as $key => $dia) {
 
@@ -111,7 +114,10 @@ class ResumenCajaDia extends DrinkPage{
 				$xtpl->assign( "linkDia", LinkBuilder::getPageUrl( "ResumenCajaDia", $params ) );
 				$xtpl->assign( "css", ($diaSeleccionado != null && $diaSeleccionado->format("Y-m-d") == $key) ? "seleccionado" : "" );
 				$xtpl->assign( "fecha", DrinkUIUtils::formatDateToView( $dia["fecha"], "D d/m/Y" ) );
-				$xtpl->assign( "cantidad", $dia["cantidad"] );
+				foreach ( $grupos as $g ){
+					$xtpl->assign( "g_" . $g, $this->formatGrupo( $dia["grupos"][$g] ) );
+					$totalGrupos[$g] += $dia["grupos"][$g];
+				}
 				$xtpl->assign( "ingresos", DrinkUIUtils::formatMontoToView( $dia["ingresos"] ) );
 				$xtpl->assign( "egresos", DrinkUIUtils::formatMontoToView( $dia["egresos"] ) );
 				$xtpl->assign( "neto", DrinkUIUtils::formatMontoToView( $dia["neto"] ) );
@@ -125,7 +131,8 @@ class ResumenCajaDia extends DrinkPage{
 				$xtpl->assign( "msg_sin_dias", $this->localize("resumenCaja.vacio") );
 				$xtpl->parse( "main.sin_dias" );
 			}else{
-				$xtpl->assign( "total_cantidad", $total["cantidad"] );
+				foreach ( $grupos as $g )
+					$xtpl->assign( "t_" . $g, $this->formatGrupo( $totalGrupos[$g] ) );
 				$xtpl->assign( "total_ingresos", DrinkUIUtils::formatMontoToView( $total["ingresos"] ) );
 				$xtpl->assign( "total_egresos", DrinkUIUtils::formatMontoToView( $total["egresos"] ) );
 				$xtpl->assign( "total_neto", DrinkUIUtils::formatMontoToView( $total["neto"] ) );
@@ -161,6 +168,11 @@ class ResumenCajaDia extends DrinkPage{
 			$xtpl->assign( "msg", $e->getMessage() );
 			$xtpl->parse( "main.msg_error" );
 		}
+	}
+
+	/** monto por concepto: vacío si es 0 (más fácil de leer). */
+	private function formatGrupo( $monto ){
+		return ( abs($monto) < 0.005 ) ? "" : DrinkUIUtils::formatMontoToView( $monto );
 	}
 
 	public function getMsgError(){ return ""; }

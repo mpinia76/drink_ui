@@ -149,6 +149,34 @@ class UIMovimientoCajaService  implements IEntityGridService{
 	 *   "fecha" => Datetime, "ingresos", "egresos", "neto", "cantidad" ) ),
 	 * del día más nuevo al más viejo. Sólo días con movimientos.
 	 */
+	/**
+	 * agrupa el concepto del movimiento para el resumen por día:
+	 * ventas, cobros (de cta. cte.), gastos, pedidos u otros.
+	 */
+	public function getGrupoConcepto( $movimiento ){
+
+		$concepto = $movimiento->getConcepto();
+		$oid = empty($concepto) ? 0 : $concepto->getOid();
+
+		switch ( $oid ) {
+			case DrinkUtils::DRINK_CONCEPTO_MOVIMIENTO_VENTA:
+			case DrinkUtils::DRINK_CONCEPTO_MOVIMIENTO_ANULACIONVENTA:
+			case DrinkUtils::DRINK_CONCEPTO_MOVIMIENTO_DEVOLUCION:
+				return "ventas";
+			case DrinkUtils::DRINK_CONCEPTO_MOVIMIENTO_PAGO:
+				return "cobros";
+			case DrinkUtils::DRINK_CONCEPTO_MOVIMIENTO_GASTO:
+			case DrinkUtils::DRINK_CONCEPTO_MOVIMIENTO_ANULACIONGASTO:
+				return "gastos";
+			case DrinkUtils::DRINK_CONCEPTO_MOVIMIENTO_PEDIDO:
+			case DrinkUtils::DRINK_CONCEPTO_MOVIMIENTO_ANULACIONPEDIDO:
+				return "pedidos";
+			default:
+				//comisiones (de antes de dic 2026), actualizaciones de deuda, etc.
+				return "otros";
+		}
+	}
+
 	public function getResumenCajaPorDia( Datetime $desde, Datetime $hasta ){
 
 		$dias = array();
@@ -157,7 +185,8 @@ class UIMovimientoCajaService  implements IEntityGridService{
 
 			$key = $movimiento->getFecha()->format("Y-m-d");
 			if( !array_key_exists($key, $dias) ){
-				$dias[$key] = array( "fecha" => new Datetime($key), "ingresos" => 0, "egresos" => 0, "neto" => 0, "cantidad" => 0 );
+				$dias[$key] = array( "fecha" => new Datetime($key), "ingresos" => 0, "egresos" => 0, "neto" => 0, "cantidad" => 0,
+					"grupos" => array( "ventas" => 0, "cobros" => 0, "gastos" => 0, "pedidos" => 0, "otros" => 0 ) );
 			}
 			$haber = floatval( $movimiento->getHaber() );
 			$debe = floatval( $movimiento->getDebe() );
@@ -165,6 +194,7 @@ class UIMovimientoCajaService  implements IEntityGridService{
 			$dias[$key]["egresos"] += $debe;
 			$dias[$key]["neto"] += $haber - $debe;
 			$dias[$key]["cantidad"]++;
+			$dias[$key]["grupos"][ $this->getGrupoConcepto($movimiento) ] += $haber - $debe;
 		}
 
 		krsort( $dias );

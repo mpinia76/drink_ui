@@ -13,6 +13,8 @@
 .resumen_caja tr.seleccionado td{ background: #ffe9a8; }
 .resumen_caja tr.total td{ font-weight: bold; font-size: 12pt; border-top: 2px solid #333; }
 .resumen_caja .negativo{ color: #c00; }
+.resumen_caja .sep{ border-left: 2px solid #9b3f6e; }
+.resumen_caja td.cero{ color: #bbb; }
 .resumen_caja .nota{ color: #666; font-size: 9pt; margin-top: 8px; }
 .resumen_caja h3{ margin: 25px 0 8px 0; }
 </style>
@@ -33,28 +35,40 @@
 		<table>
 			<tr>
 				<th>{lbl_fecha}</th>
-				<th class="monto">{lbl_movimientos}</th>
-				<th class="monto">{lbl_ingresos}</th>
+				<th class="monto">{lbl_ventas}</th>
+				<th class="monto">{lbl_cobros}</th>
+				<th class="monto">{lbl_gastos}</th>
+				<th class="monto">{lbl_pedidos}</th>
+				<th class="monto">{lbl_otros}</th>
+				<th class="monto sep">{lbl_ingresos}</th>
 				<th class="monto">{lbl_egresos}</th>
 				<th class="monto">{lbl_neto}</th>
 			</tr>
 			<!-- BEGIN: dia -->
 			<tr class="dia {css}" onclick="window.location.href='{linkDia}';">
 				<td><a href="{linkDia}">{fecha}</a></td>
-				<td class="monto">{cantidad}</td>
-				<td class="monto">{ingresos}</td>
+				<td class="monto">{g_ventas}</td>
+				<td class="monto">{g_cobros}</td>
+				<td class="monto">{g_gastos}</td>
+				<td class="monto">{g_pedidos}</td>
+				<td class="monto">{g_otros}</td>
+				<td class="monto sep">{ingresos}</td>
 				<td class="monto">{egresos}</td>
 				<td class="monto">{neto}</td>
 			</tr>
 			<!-- END: dia -->
 			<!-- BEGIN: sin_dias -->
-			<tr><td colspan="5"><i>{msg_sin_dias}</i></td></tr>
+			<tr><td colspan="9"><i>{msg_sin_dias}</i></td></tr>
 			<!-- END: sin_dias -->
 			<!-- BEGIN: total -->
 			<tr class="total">
 				<td>{lbl_total}</td>
-				<td class="monto">{total_cantidad}</td>
-				<td class="monto">{total_ingresos}</td>
+				<td class="monto">{t_ventas}</td>
+				<td class="monto">{t_cobros}</td>
+				<td class="monto">{t_gastos}</td>
+				<td class="monto">{t_pedidos}</td>
+				<td class="monto">{t_otros}</td>
+				<td class="monto sep">{total_ingresos}</td>
 				<td class="monto">{total_egresos}</td>
 				<td class="monto">{total_neto}</td>
 			</tr>
