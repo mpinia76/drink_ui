@@ -9,8 +9,8 @@
 .resumen_caja td, .resumen_caja th{ padding: 7px 8px; border-bottom: 1px solid #ddd; }
 .resumen_caja th{ background: #9b3f6e; color: #fff; font-weight: bold; }
 .resumen_caja td.monto, .resumen_caja th.monto{ text-align: right; white-space: nowrap; }
-.resumen_caja tr.dia:hover td{ background: #f3e6ee; cursor: pointer; }
-.resumen_caja tr.seleccionado td{ background: #ffe9a8; }
+.resumen_caja tr.dia td{ background: #f3e6ee; font-weight: bold; border-top: 2px solid #9b3f6e; }
+.resumen_caja tr.mov td{ font-size: 9.5pt; color: #333; padding: 4px 8px 4px 20px; }
 .resumen_caja tr.total td{ font-weight: bold; font-size: 12pt; border-top: 2px solid #333; }
 .resumen_caja .negativo{ color: #c00; }
 .resumen_caja .sep{ border-left: 2px solid #9b3f6e; }
@@ -34,67 +34,42 @@
 
 		<table>
 			<tr>
-				<th>{lbl_fecha}</th>
-				<th class="monto">{lbl_ventas}</th>
-				<th class="monto">{lbl_cobros}</th>
-				<th class="monto">{lbl_gastos}</th>
-				<th class="monto">{lbl_pedidos}</th>
-				<th class="monto">{lbl_otros}</th>
-				<th class="monto sep">{lbl_ingresos}</th>
+				<th>{lbl_hora}</th>
+				<th>{lbl_concepto}</th>
+				<th class="monto">{lbl_ingresos}</th>
 				<th class="monto">{lbl_egresos}</th>
 				<th class="monto">{lbl_neto}</th>
 			</tr>
 			<!-- BEGIN: dia -->
-			<tr class="dia {css}" onclick="window.location.href='{linkDia}';">
-				<td><a href="{linkDia}">{fecha}</a></td>
-				<td class="monto">{g_ventas}</td>
-				<td class="monto">{g_cobros}</td>
-				<td class="monto">{g_gastos}</td>
-				<td class="monto">{g_pedidos}</td>
-				<td class="monto">{g_otros}</td>
-				<td class="monto sep">{ingresos}</td>
+			<tr class="dia">
+				<td colspan="2">{fecha}</td>
+				<td class="monto">{ingresos}</td>
 				<td class="monto">{egresos}</td>
 				<td class="monto">{neto}</td>
 			</tr>
+			<!-- BEGIN: movimiento -->
+			<tr class="mov">
+				<td>{hora}</td>
+				<td>{concepto}</td>
+				<td class="monto">{ingreso}</td>
+				<td class="monto">{egreso}</td>
+				<td></td>
+			</tr>
+			<!-- END: movimiento -->
 			<!-- END: dia -->
 			<!-- BEGIN: sin_dias -->
-			<tr><td colspan="9"><i>{msg_sin_dias}</i></td></tr>
+			<tr><td colspan="5"><i>{msg_sin_dias}</i></td></tr>
 			<!-- END: sin_dias -->
 			<!-- BEGIN: total -->
 			<tr class="total">
-				<td>{lbl_total}</td>
-				<td class="monto">{t_ventas}</td>
-				<td class="monto">{t_cobros}</td>
-				<td class="monto">{t_gastos}</td>
-				<td class="monto">{t_pedidos}</td>
-				<td class="monto">{t_otros}</td>
-				<td class="monto sep">{total_ingresos}</td>
+				<td colspan="2">{lbl_total}</td>
+				<td class="monto">{total_ingresos}</td>
 				<td class="monto">{total_egresos}</td>
 				<td class="monto">{total_neto}</td>
 			</tr>
 			<!-- END: total -->
 		</table>
 		<div class="nota">{nota}</div>
-
-		<!-- BEGIN: detalle -->
-		<h3>{titulo_detalle}</h3>
-		<table>
-			<tr>
-				<th>{lbl_hora}</th>
-				<th>{lbl_concepto}</th>
-				<th class="monto">{lbl_ingresos}</th>
-				<th class="monto">{lbl_egresos}</th>
-			</tr>
-			<!-- BEGIN: movimiento -->
-			<tr>
-				<td>{hora}</td>
-				<td>{concepto}</td>
-				<td class="monto">{ingreso}</td>
-				<td class="monto">{egreso}</td>
-			</tr>
-			<!-- END: movimiento -->
-		</table>
-		<!-- END: detalle -->
 	</fieldset>
 
 	<!-- BEGIN: msg_error -->

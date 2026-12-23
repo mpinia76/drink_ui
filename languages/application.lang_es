@@ -938,7 +938,7 @@
 	"resumenCaja.hora": "Hora",
 	"resumenCaja.vacio": "No hay movimientos de caja en esas fechas.",
 	"resumenCaja.detalle": "Movimientos del $1",
-	"resumenCaja.nota": "Solo plata en efectivo de la caja. Cada concepto muestra lo que sumó (+) o restó (−) ese día; \"Otros\" son comisiones viejas, anulaciones y actualizaciones de deuda. Las transferencias y tarjetas no entran. Tocá un día para ver el detalle.",
+	"resumenCaja.nota": "Solo plata en efectivo de la caja. Las transferencias y tarjetas no entran.",
 	"resumenCaja.recortado": "Se muestran como máximo $1 días.",
 	"menu.movimientos_transferencias": "Movimientos Transferencias",
 	"transferencias.movimientos.title": "Movimientos de transferencias",
